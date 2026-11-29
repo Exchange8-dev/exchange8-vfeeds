@@ -219,7 +219,7 @@ Concepts as implemented; signatures live in the source and `DESIGN.md`.
   `exchange8:vfeeds:bbo:updated`, `exchange8:vfeeds:feed:status`,
   `exchange8:vfeeds:index:updated`) into `vfeeds.outbox` from the engine
   hot paths.
-- Admin data endpoints backing the registered RFW pages (`Feeds`,
+- Admin data endpoints backing the registered SDUI pages (`Feeds`,
   `Indices`) and the quote-clear / feed-enable operations.
 - Publication cadence and staleness policy for CBBO and index values
   (tick-driven vs periodic snapshots).

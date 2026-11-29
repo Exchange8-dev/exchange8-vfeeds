@@ -99,7 +99,7 @@ graph TD
         JRN["audit_journal"]
     end
     subgraph SVC["Runtime registrations - vertical enroll"]
-        REG["registration.rs - scopes, roles, M2M grants, RFW pages, policy set"]
+        REG["registration.rs - scopes, roles, M2M grants, SDUI pages, policy set"]
     end
     HTTP -- "axum Router (extend_router)" --> DOMAIN
     DOMAIN -- "domain change + outbox row (same tx)" --> OBOX
@@ -122,8 +122,8 @@ Components inside the binary:
    router assembly → middleware stack → in-process PQ-TLS accept loop.
 2. **Router extension** (`main.rs::extend_router`): the only route addition is
    `mount_policy_admin` - the Shield admin API (policy sets, relations,
-   attributes, decisions, RFW POST aliases). The shell mounts `/v1/health`
-   with the in-flight gauge for the drain signal. The service declares RFW
+   attributes, decisions, SDUI POST aliases). The shell mounts `/v1/health`
+   with the in-flight gauge for the drain signal. The service declares SDUI
    pages `feeds` (`/v1/admin/ui/feeds`, data `/v1/admin/feeds`) and `indices`
    (`/v1/admin/ui/indices`, data `/v1/admin/indices`) through registration;
    their backing handlers are listed in §10.
@@ -367,12 +367,12 @@ Audience groups and gates. Handler actions follow the scope-mirror policy set
 | `PUT /v1/admin/policy-sets/{name}`, `POST /v1/admin/policy-sets`, `POST /v1/admin/policy-sets/{name}/save` | policy write | Upsert/create/save sets |
 | `DELETE /v1/admin/policy-sets/{name}` | policy write | Remove a set |
 | `POST /v1/admin/policy-sets/{name}/test` | policy write | Dry-run authoring |
-| `POST /v1/admin/policy-sets/enforce` / `shadow` / `disable` | policy write + RFW POST alias | Mode flips |
-| `POST /v1/admin/policy-sets/{name}/{action}` | policy write + RFW POST alias | Row action |
+| `POST /v1/admin/policy-sets/enforce` / `shadow` / `disable` | policy write + SDUI POST alias | Mode flips |
+| `POST /v1/admin/policy-sets/{name}/{action}` | policy write + SDUI POST alias | Row action |
 | `GET /v1/admin/policy-decisions` | policy read | Decision history |
 | `GET/PUT/DELETE /v1/admin/relations`, `GET /v1/admin/relations/check`, `GET/PUT/DELETE /v1/admin/attributes` | policy write | ReBAC graph admin |
 
-**Admin / RFW (declared in registration; handlers in §10)**
+**Admin / SDUI (declared in registration; handlers in §10)**
 
 | Page | UI / data endpoints | Gate |
 |---|---|---|
@@ -678,7 +678,7 @@ graph TD
   `bbo:updated`, `feed:status`, `index:updated`) need their outbox write sites
   on the engine and writer paths; no `event_triggers` are declared in
   registration yet.
-- **Admin data endpoints**: `Feeds` and `Indices` RFW pages are registered,
+- **Admin data endpoints**: `Feeds` and `Indices` SDUI pages are registered,
   and the design names quote-clear and feed enable/disable; the backing
   handlers (including the `bid|ask|both` clear surface) are the remaining
   wiring.
