@@ -5,7 +5,6 @@
 > `BUSINESS.md`.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/vfeeds)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 
@@ -46,7 +45,7 @@ exchange8 service holds a venue connection.
 
 ## 3. Architecture & High-Level Design
 
-The service is a Rust axum binary mounted on the shared Sentin8 Shell
+The service is an HTTP binary mounted on the shared Sentin8 Shell
 (`sentin8::shell`): the shell owns boot order, the DB pool, `/v1/health`, the
 Shield (Sentin8:Policy) admin API, middleware, and PQ-TLS termination.
 Exchange8:VFeeds contributes one pure core and a thin shell extension:
